@@ -1,0 +1,1024 @@
+/* 01. 색상 변수와 기본 스타일 */
+:root {
+  --blue: #215dd5;
+  --navy: #12223c;
+  --ink: #17263b;
+  --muted: #64748b;
+  --paper: #f5f7fa;
+  --line: #e3e8ef;
+  --white: #fff;
+}
+* {
+  box-sizing: border-box;
+}
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 85px;
+}
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font:
+    15px/1.75 -apple-system,
+    BlinkMacSystemFont,
+    "Pretendard",
+    "Segoe UI",
+    "Malgun Gothic",
+    sans-serif;
+  word-break: keep-all;
+}
+a {
+  text-decoration: none;
+  color: inherit;
+}
+button {
+  font: inherit;
+  cursor: pointer;
+}
+a:focus-visible,
+button:focus-visible {
+  outline: 3px solid #5993ff;
+  outline-offset: 4px;
+}
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+h1,
+h2,
+h3 {
+  line-height: 1.3;
+  letter-spacing: -0.045em;
+}
+.wrap {
+  width: min(1150px, calc(100% - 48px));
+  margin: 0 auto;
+}
+
+/* 02. 고정 헤더와 내비게이션 */
+.top {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 20;
+  color: white;
+  transition:
+    background 0.25s,
+    color 0.25s,
+    box-shadow 0.25s;
+}
+.top.solid {
+  background: #fffffff7;
+  color: var(--ink);
+  box-shadow: 0 2px 16px #12223c0d;
+  backdrop-filter: blur(12px);
+}
+.nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 25px;
+  height: 76px;
+}
+.brand {
+  font-size: 30px;
+  font-weight: 900;
+  letter-spacing: -0.09em;
+  display: flex;
+  align-items: baseline;
+  gap: 3px;
+}
+.brand span {
+  color: #7db2ff;
+}
+.solid .brand span {
+  color: var(--blue);
+}
+.brand small {
+  font-size: 16px;
+  letter-spacing: -0.04em;
+  margin-left: 6px;
+}
+.nav nav {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  font-size: 13px;
+  font-weight: 650;
+}
+.nav nav a {
+  position: relative;
+  opacity: 0.83;
+  padding: 8px 0;
+}
+.nav nav a.active,
+.nav nav a:hover {
+  opacity: 1;
+}
+.nav nav a.active:after {
+  content: "";
+  position: absolute;
+  height: 2px;
+  bottom: 2px;
+  left: 0;
+  right: 0;
+  background: currentColor;
+}
+.nav-git {
+  font-size: 13px;
+  border: 1px solid #ffffff60;
+  border-radius: 7px;
+  padding: 7px 13px;
+  font-weight: 700;
+}
+.solid .nav-git {
+  border-color: var(--line);
+}
+.menu-toggle {
+  display: none;
+}
+
+/* 03. 메인 인트로 */
+.hero {
+  position: relative;
+  min-height: 100vh;
+  min-height: 100svh;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  color: white;
+  background:
+    radial-gradient(ellipse at 68% 35%, #244d89 0, transparent 54%),
+    linear-gradient(138deg, #0c172b, #182e50 80%, #132744);
+}
+.hero-grid {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.18;
+  background-image:
+    linear-gradient(#b3caff35 1px, transparent 1px),
+    linear-gradient(90deg, #b3caff35 1px, transparent 1px);
+  background-size: 72px 72px;
+  mask-image: radial-gradient(ellipse at 68% 45%, #000, transparent 80%);
+}
+.hero-inner {
+  text-align: center;
+  position: relative;
+  padding: 120px 0 110px;
+}
+.overline {
+  display: inline-flex;
+  gap: 10px;
+  align-items: center;
+  color: #c1d7fc;
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  font-weight: 750;
+}
+.indicator {
+  width: 8px;
+  height: 8px;
+  background: #8bbaff;
+  border-radius: 50%;
+  box-shadow: 0 0 0 5px #8bbaff24;
+}
+.hero h1 {
+  font-size: clamp(48px, 7vw, 90px);
+  line-height: 1.11;
+  letter-spacing: -0.07em;
+  margin: 24px 0;
+}
+.hero h1 span {
+  color: #a7cbff;
+}
+.hero-role {
+  font-size: clamp(20px, 3vw, 32px);
+  font-weight: 550;
+  color: #eaf2ff;
+  min-height: 1.75em;
+}
+.caret {
+  display: inline-block;
+  height: 1em;
+  width: 2px;
+  background: #a7cbff;
+  vertical-align: -0.08em;
+  margin-left: 5px;
+  animation: blink 1s steps(1) infinite;
+}
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}
+.hero-description {
+  color: #c9d6e9;
+  font-size: 16px;
+  margin: 18px auto 30px;
+  max-width: 520px;
+}
+.hero-actions {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+/* 04. 공통 버튼 */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  border-radius: 8px;
+  padding: 13px 22px;
+  font-size: 14px;
+  font-weight: 750;
+  transition:
+    transform 0.2s,
+    background 0.2s;
+}
+.btn:hover {
+  transform: translateY(-2px);
+}
+.primary {
+  background: var(--blue);
+  color: #fff;
+}
+.primary:hover {
+  background: #174cba;
+}
+.hero .primary {
+  background: #fff;
+  color: #162a49;
+}
+.hero .primary:hover {
+  background: #deebff;
+}
+.ghost {
+  color: white;
+  border: 1px solid #ffffff70;
+}
+.ghost:hover {
+  background: #ffffff16;
+}
+
+/* 05. 메인 화면 스크롤 안내 */
+.scroll-cue {
+  position: absolute;
+  bottom: 25px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 10px;
+  letter-spacing: 0.17em;
+  text-align: center;
+  color: #b6c9e5;
+}
+.scroll-cue span {
+  display: block;
+  font-size: 24px;
+  line-height: 1.4;
+}
+.hero-index {
+  position: absolute;
+  right: 30px;
+  bottom: 30px;
+  font-size: 11px;
+  color: #b6c9e5;
+  letter-spacing: 0.1em;
+}
+
+/* 06. 공통 섹션과 카드 */
+.section {
+  padding: 82px 0;
+}
+.section + .section {
+  padding-top: 20px;
+}
+.section-title {
+  text-align: center;
+  margin-bottom: 35px;
+}
+.section-title > span,
+.mini-label {
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  font-weight: 800;
+  color: var(--blue);
+}
+.section-title h2 {
+  font-size: clamp(30px, 4vw, 44px);
+  margin: 8px 0 8px;
+}
+.section-title p {
+  color: var(--muted);
+  font-size: 14px;
+}
+.section-title i {
+  display: block;
+  height: 3px;
+  width: 38px;
+  background: var(--blue);
+  margin: 17px auto 0;
+  border-radius: 4px;
+}
+.surface {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  box-shadow: 0 5px 20px #1b345007;
+}
+
+/* 07. 자기소개와 프로필 */
+.about-card {
+  display: grid;
+  grid-template-columns: 1fr 1.1fr;
+  padding: 42px;
+  gap: 45px;
+}
+.profile-side {
+  padding-right: 36px;
+  border-right: 1px solid var(--line);
+}
+.profile-head {
+  display: flex;
+  align-items: center;
+  gap: 19px;
+}
+.avatar {
+  width: 88px;
+  height: 88px;
+  display: grid;
+  place-content: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #eaf1ff;
+  border: 1px solid #dce8ff;
+  border-radius: 16px;
+  font-size: 43px;
+  font-weight: 900;
+  color: var(--navy);
+  letter-spacing: -0.1em;
+  flex: none;
+}
+.avatar span {
+  color: var(--blue);
+}
+.profile-head h3 {
+  font-size: 22px;
+}
+.profile-head p,
+.profile-head a {
+  color: var(--muted);
+  font-size: 13px;
+}
+.profile-head a:hover {
+  color: var(--blue);
+}
+dl {
+  margin: 23px 0;
+}
+dl div {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  border-bottom: 1px solid var(--line);
+  padding: 10px 0;
+  font-size: 13px;
+}
+dt {
+  color: var(--muted);
+}
+dd {
+  margin: 0;
+  text-align: right;
+  font-weight: 650;
+}
+.chips {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-top: 10px;
+}
+.chips span {
+  background: #f0f4f9;
+  color: #435875;
+  border: 1px solid #e4eaf1;
+  border-radius: 5px;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 3px 9px;
+}
+.about-copy h3 {
+  font-size: clamp(23px, 3vw, 32px);
+  margin-bottom: 20px;
+}
+.about-copy p {
+  color: var(--muted);
+  margin: 12px 0;
+}
+.about-note {
+  margin-top: 23px;
+  background: #f1f6ff;
+  border-left: 3px solid var(--blue);
+  padding: 12px 15px;
+  font-size: 13px;
+  color: #294d83;
+  font-weight: 600;
+}
+.about-note span {
+  margin-right: 7px;
+}
+
+/* 08. 카드 그리드와 기술 스택 */
+.skill-grid,
+.project-grid,
+.experience-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+.skill {
+  padding: 28px 20px;
+  text-align: center;
+}
+.skill-icon {
+  display: grid;
+  place-items: center;
+  width: 76px;
+  height: 76px;
+  margin: 0 auto 17px;
+  border: 2px solid #d8e5fb;
+  border-radius: 50%;
+  color: var(--blue);
+  font-size: 26px;
+  font-weight: 650;
+  background: #f7faff;
+  transition:
+    background 0.2s,
+    color 0.2s;
+}
+.skill:hover .skill-icon {
+  background: var(--blue);
+  color: white;
+}
+.skill h3 {
+  font-size: 20px;
+}
+.skill .chips {
+  justify-content: center;
+  margin-top: 15px;
+}
+
+/* 09. 성과 요약 */
+.achievement-strip {
+  background: linear-gradient(120deg, #173d82, #2861b9);
+  color: white;
+  padding: 39px 0;
+}
+.stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+  text-align: center;
+}
+.stats div + div {
+  border-left: 1px solid #ffffff33;
+}
+.stats strong,
+.stats span {
+  display: block;
+}
+.stats strong {
+  font-size: 38px;
+  line-height: 1.2;
+  letter-spacing: -0.05em;
+}
+.stats span {
+  font-size: 12px;
+  color: #d7e6ff;
+  margin-top: 6px;
+}
+
+/* 10. 프로젝트 필터와 카드 */
+.filters {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin: 0 0 24px;
+}
+.filters button {
+  background: white;
+  border: 1px solid var(--line);
+  color: var(--muted);
+  padding: 7px 14px;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 650;
+}
+.filters button[aria-pressed="true"] {
+  background: var(--blue);
+  color: #fff;
+  border-color: var(--blue);
+}
+.project {
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition:
+    transform 0.2s,
+    box-shadow 0.2s;
+}
+.project:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 30px #173d8211;
+}
+.project[hidden] {
+  display: none;
+}
+.project-art {
+  position: relative;
+  min-height: 170px;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background: var(--art-bg);
+  color: var(--art-fg);
+}
+.project-art .art-label {
+  position: absolute;
+  top: 12px;
+  left: 15px;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+}
+.project-art svg {
+  width: 150px;
+  height: 100px;
+  max-width: 70%;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.project-art:after {
+  content: "";
+  position: absolute;
+  right: -35px;
+  bottom: -70px;
+  width: 180px;
+  height: 180px;
+  border: 1px solid currentColor;
+  opacity: 0.12;
+  border-radius: 50%;
+  box-shadow: 0 0 0 24px currentColor;
+}
+.project-body {
+  padding: 21px;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+.project-meta {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 650;
+}
+.project h3 {
+  font-size: 20px;
+  margin: 9px 0;
+}
+.project p {
+  font-size: 13px;
+  color: var(--muted);
+  min-height: 48px;
+}
+.project .chips {
+  margin: 12px 0 18px;
+}
+.detail-button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  background: transparent;
+  border: 0;
+  border-top: 1px solid var(--line);
+  padding: 13px 0 0;
+  color: var(--blue);
+  font-size: 13px;
+  font-weight: 750;
+  text-align: left;
+  margin-top: auto;
+}
+.detail-button span {
+  font-size: 20px;
+  line-height: 1;
+}
+
+/* 11. 활동 */
+.experience {
+  padding: 24px;
+}
+.exp-date {
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--blue);
+  margin-bottom: 10px;
+}
+.experience h3 {
+  font-size: 19px;
+  margin-bottom: 9px;
+}
+.experience p {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+/* 12. 수상과 자격증 */
+.award-grid {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  gap: 20px;
+}
+.award {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 24px;
+  background: linear-gradient(130deg, #fff, #f1f6ff);
+}
+.award-icon {
+  width: 74px;
+  height: 74px;
+  display: grid;
+  place-items: center;
+  border: 2px solid #d4e2ff;
+  color: var(--blue);
+  border-radius: 50%;
+  font-size: 29px;
+  font-weight: 800;
+  flex: none;
+}
+.award h3 {
+  font-size: 20px;
+  margin: 7px 0;
+}
+.award p {
+  color: var(--blue);
+  font-weight: 750;
+}
+.certs {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+.cert {
+  padding: 18px 12px;
+}
+.cert span {
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--muted);
+}
+.cert h3 {
+  font-size: 17px;
+  margin: 7px 0;
+}
+.cert p {
+  font-size: 11px;
+  color: var(--muted);
+}
+
+/* 13. 연락처와 푸터 */
+.contact {
+  background: #172b48;
+  color: white;
+  text-align: center;
+  padding: 68px 0;
+}
+.contact-inner > span {
+  font-size: 11px;
+  letter-spacing: 0.15em;
+  color: #b3d1ff;
+  font-weight: 750;
+}
+.contact h2 {
+  font-size: 42px;
+  margin: 10px 0;
+}
+.contact p {
+  color: #c7d5ea;
+  margin-bottom: 24px;
+}
+.footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 23px 0;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+/* 14. 프로젝트 상세 모달 */
+dialog {
+  border: 0;
+  border-radius: 14px;
+  padding: 28px;
+  width: min(600px, calc(100% - 32px));
+  max-height: 85vh;
+  color: var(--ink);
+  box-shadow: 0 18px 60px #0003;
+}
+dialog::backdrop {
+  background: #101d32a0;
+}
+.dialog-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+.dialog-close {
+  border: 0;
+  border-radius: 7px;
+  background: #edf2fa;
+  color: var(--ink);
+  font-size: 25px;
+  line-height: 1;
+  width: 36px;
+  height: 36px;
+}
+.dialog-title {
+  font-size: 28px;
+  margin: 10px 0;
+}
+.dialog-sub {
+  color: var(--muted);
+  font-size: 14px;
+}
+.dialog-section {
+  margin-top: 20px;
+}
+.dialog-section h3 {
+  font-size: 15px;
+  margin-bottom: 6px;
+}
+.dialog-section p {
+  color: var(--muted);
+}
+.dialog-actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 20px;
+}
+.dialog-actions .btn {
+  padding: 10px 14px;
+}
+
+/* 15. 접근성과 보조 스타일 */
+.sr-only,
+.skip:not(:focus) {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.skip:focus {
+  position: fixed;
+  top: 10px;
+  left: 10px;
+  background: white;
+  padding: 8px;
+  z-index: 100;
+}
+.empty {
+  grid-column: 1/-1;
+  text-align: center;
+  color: var(--muted);
+}
+
+/* 16. 반응형: 900px 이하 */
+@media (max-width: 900px) {
+  .nav nav {
+    gap: 15px;
+  }
+  .nav {
+    gap: 12px;
+  }
+  .about-card {
+    gap: 26px;
+    padding: 28px;
+  }
+  .profile-side {
+    padding-right: 22px;
+  }
+  .skill-grid,
+  .project-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .award-grid {
+    grid-template-columns: 1fr;
+  }
+  .experience-grid {
+    gap: 12px;
+  }
+  .hero h1 {
+    font-size: clamp(45px, 8vw, 70px);
+  }
+}
+
+/* 17. 반응형: 650px 이하 */
+@media (max-width: 650px) {
+  .wrap {
+    width: calc(100% - 32px);
+  }
+  .nav {
+    height: 63px;
+    flex-wrap: wrap;
+    position: relative;
+  }
+  .nav-git {
+    margin-left: auto;
+    font-size: 12px;
+    padding: 5px 8px;
+  }
+  .brand {
+    font-size: 26px;
+  }
+  .brand small {
+    font-size: 14px;
+  }
+  .menu-toggle {
+    display: block;
+    background: none;
+    color: inherit;
+    border: 1px solid currentColor;
+    border-radius: 6px;
+    padding: 4px 9px;
+    font-size: 12px;
+    order: 3;
+  }
+  .nav nav {
+    display: none;
+    position: absolute;
+    top: 63px;
+    left: 0;
+    right: 0;
+    background: white;
+    color: var(--ink);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 10px 16px;
+    box-shadow: 0 10px 20px #12223c12;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+  }
+  .nav nav.open {
+    display: flex;
+  }
+  .nav nav a {
+    padding: 9px;
+  }
+  .nav nav a.active:after {
+    left: 9px;
+    right: auto;
+    width: 22px;
+  }
+  .hero-inner {
+    padding: 95px 0;
+  }
+  .hero h1 {
+    font-size: clamp(38px, 10vw, 58px);
+  }
+  .hero-description {
+    font-size: 14px;
+  }
+  .hero-index {
+    display: none;
+  }
+  .section {
+    padding: 58px 0;
+  }
+  .section + .section {
+    padding-top: 12px;
+  }
+  .section-title {
+    margin-bottom: 24px;
+  }
+  .about-card {
+    grid-template-columns: 1fr;
+    padding: 22px;
+    gap: 22px;
+  }
+  .profile-side {
+    padding-right: 0;
+    padding-bottom: 18px;
+    border-right: 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .skill-grid {
+    gap: 10px;
+  }
+  .skill {
+    padding: 18px 10px;
+  }
+  .skill-icon {
+    width: 58px;
+    height: 58px;
+    font-size: 22px;
+  }
+  .skill h3 {
+    font-size: 16px;
+  }
+  .chips span {
+    font-size: 11px;
+    padding: 3px 6px;
+  }
+  .stats {
+    grid-template-columns: repeat(2, 1fr);
+    row-gap: 24px;
+  }
+  .stats div:nth-child(3) {
+    border-left: 0;
+  }
+  .stats strong {
+    font-size: 32px;
+  }
+  .project-grid,
+  .experience-grid {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+  .project-art {
+    min-height: 165px;
+  }
+  .project p {
+    min-height: 0;
+  }
+  .award {
+    padding: 18px;
+    gap: 13px;
+  }
+  .award-icon {
+    width: 56px;
+    height: 56px;
+    font-size: 23px;
+  }
+  .award h3 {
+    font-size: 18px;
+  }
+  .certs {
+    gap: 7px;
+  }
+  .cert h3 {
+    font-size: 14px;
+  }
+  .cert {
+    padding: 12px 8px;
+  }
+  .contact {
+    padding: 50px 0;
+  }
+  .contact h2 {
+    font-size: 34px;
+  }
+  .footer {
+    flex-direction: column;
+    gap: 4px;
+    text-align: center;
+  }
+  .dialog-title {
+    font-size: 23px;
+  }
+}
+
+/* 18. 동작 줄이기 설정 */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
